@@ -218,6 +218,43 @@
     .btn-clear:hover { color: var(--p-high); }
     .btn-clear:disabled { opacity: 0.3; cursor: default; }
 
+    /* ── Duration selector ── */
+    .duration-group { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    .dur-btn {
+      padding: 4px 10px; border-radius: 20px;
+      border: 1.5px solid var(--border); background: var(--bg-primary);
+      font-family: inherit; font-size: 12px; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .dur-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .dur-btn.active { border-color: var(--accent); color: var(--accent); background: #fff3ef; font-weight: 600; }
+
+    /* Duration badge on todo items */
+    .dur-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11px; color: var(--text-muted);
+      background: var(--bg-secondary); border-radius: 10px;
+      padding: 2px 7px; flex-shrink: 0; white-space: nowrap;
+    }
+    .dur-badge svg { flex-shrink: 0; }
+    .todo-item.completed .dur-badge { opacity: 0.5; }
+
+    /* Duration in week view */
+    .week-todo-dur {
+      font-size: 11px; color: var(--text-muted);
+      flex-shrink: 0; white-space: nowrap;
+    }
+
+    /* Week stat — total estimated time */
+    .week-time-wrap {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .week-time-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+    .week-time-val   { font-size: 14px; color: var(--accent); font-weight: 600; }
+
     /* ════════════════════════════
        ── Weekly Dashboard ──
     ════════════════════════════ */
@@ -418,6 +455,18 @@
       <label>날짜</label>
       <input type="date" id="due-date">
     </div>
+    <div class="options-row" style="margin-top:10px;">
+      <label>예상 시간</label>
+      <div class="duration-group">
+        <button class="dur-btn active" data-dur=""      onclick="selectDur(this)">없음</button>
+        <button class="dur-btn"        data-dur="15분"  onclick="selectDur(this)">15분</button>
+        <button class="dur-btn"        data-dur="30분"  onclick="selectDur(this)">30분</button>
+        <button class="dur-btn"        data-dur="1시간" onclick="selectDur(this)">1시간</button>
+        <button class="dur-btn"        data-dur="2시간" onclick="selectDur(this)">2시간</button>
+        <button class="dur-btn"        data-dur="반나절" onclick="selectDur(this)">반나절</button>
+        <button class="dur-btn"        data-dur="하루"  onclick="selectDur(this)">하루</button>
+      </div>
+    </div>
   </div>
 
   <!-- Filter tabs -->
@@ -443,7 +492,18 @@
   let todos          = [];
   let currentFilter  = 'all';
   let currentPriority= 'medium';
+  let currentDur     = '';   // estimated duration
   let weekOffset     = 0;   // 0 = current week
+
+  // Duration → minutes (for summing)
+  const DUR_MINUTES = { '15분':15, '30분':30, '1시간':60, '2시간':120, '반나절':240, '하루':480 };
+
+  function fmtTotalDur(mins) {
+    if (!mins) return '없음';
+    if (mins < 60) return `${mins}분`;
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return m ? `${h}시간 ${m}분` : `${h}시간`;
+  }
 
   const PRIORITY_LABEL = { high: '높음', medium: '보통', low: '낮음' };
   const DOW_KO         = ['일', '월', '화', '수', '목', '금', '토'];
@@ -507,6 +567,7 @@
       completed: false,
       priority:  currentPriority,
       dueDate:   document.getElementById('due-date').value || todayStr(),
+      duration:  currentDur,
       createdAt: new Date().toISOString()
     });
     input.value = '';
@@ -540,6 +601,12 @@
     document.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentPriority = btn.dataset.priority;
+  }
+
+  function selectDur(btn) {
+    document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentDur = btn.dataset.dur;
   }
 
   function shiftWeek(delta) { weekOffset += delta; render(); }
@@ -617,7 +684,15 @@
       const labelClass = isToday ? 'today' : overdue ? 'overdue' : '';
       const overdueTag = overdue ? ' · 기한 초과' : '';
 
-      const itemsHtml = items.map(todo => `
+      const itemsHtml = items.map(todo => {
+        const durBadge = todo.duration
+          ? `<span class="dur-badge">
+               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                 <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+               </svg>${todo.duration}
+             </span>`
+          : '';
+        return `
         <li class="todo-item ${todo.completed ? 'completed' : ''}" data-priority="${todo.priority}">
           <div class="checkbox" onclick="toggleTodo(${todo.id})">
             <span class="checkbox-icon">✓</span>
@@ -625,11 +700,13 @@
           <div class="todo-content">
             <span class="todo-text">${escapeHtml(todo.text)}</span>
           </div>
+          ${durBadge}
           <span class="priority-pill ${todo.priority}">
             <span class="dot"></span>${PRIORITY_LABEL[todo.priority]}
           </span>
           <button class="btn-delete" onclick="deleteTodo(${todo.id})" title="삭제">×</button>
-        </li>`).join('');
+        </li>`;
+      }).join('');
 
       return `
         <div class="date-group">
@@ -666,6 +743,10 @@
     const wActive    = wTotal - wDone;
     const wPct       = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
     const fillClass  = wPct === 100 ? 'good' : wPct >= 50 ? '' : 'partial';
+
+    // Total estimated time for the week
+    const wTotalMins = weekTodos.reduce((sum, t) => sum + (DUR_MINUTES[t.duration] || 0), 0);
+    const wDoneMins  = weekTodos.filter(t => t.completed).reduce((sum, t) => sum + (DUR_MINUTES[t.duration] || 0), 0);
 
     // Build day cards
     const P_ORDER = { high: 0, medium: 1, low: 2 };
@@ -705,12 +786,13 @@
           <span class="day-prog-text">${done}/${total}</span>
         </div>` : `<div style="font-size:11px;color:var(--text-muted)">할 일 없음</div>`;
 
-      const rowsHtml = dayTodos.length === 0
+        const rowsHtml = dayTodos.length === 0
         ? `<div class="day-empty">등록된 할 일이 없습니다</div>`
         : dayTodos.map(t => `
             <div class="week-todo-row" onclick="toggleTodo(${t.id})">
               <div class="week-todo-dot ${t.completed ? 'done' : t.priority}"></div>
               <span class="week-todo-text ${t.completed ? 'done-text' : ''}">${escapeHtml(t.text)}</span>
+              ${t.duration ? `<span class="week-todo-dur">⏱ ${t.duration}</span>` : ''}
               ${t.completed ? '<span class="week-todo-check">✓</span>' : ''}
             </div>`).join('');
 
@@ -756,6 +838,15 @@
           <div class="ws-label">완료</div>
         </div>
       </div>
+
+      <!-- Estimated time summary -->
+      ${wTotalMins > 0 ? `
+      <div class="week-time-wrap">
+        <span class="week-time-label">⏱ 이번 주 예상 소요 시간</span>
+        <span class="week-time-val">${fmtTotalDur(wTotalMins)}
+          <span style="font-size:11px;color:var(--text-muted);font-weight:400;margin-left:4px">(완료 ${fmtTotalDur(wDoneMins)})</span>
+        </span>
+      </div>` : ''}
 
       <!-- Overall week progress -->
       <div class="week-progress-wrap">
