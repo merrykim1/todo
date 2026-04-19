@@ -3,95 +3,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TODO</title>
+  <title>삼성서울병원 업무 관리</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-primary:  #faf9f5;
-      --bg-secondary:#F5F4EF;
-      --bg-card:     #ffffff;
-      --text-primary:#141413;
-      --text-secondary:#5c5c5a;
-      --text-muted:  #8c8c8a;
-      --accent:      #D97757;
-      --accent-hover:#c4684a;
-      --border:      #e5e4df;
-      --border-light:#eeeee9;
-      --completed:   #b0afa9;
-      --p-high:   #e74c3c;
-      --p-medium: #e67e22;
-      --p-low:    #27ae60;
+      --ssh-navy:      #003087;
+      --ssh-blue:      #0054A6;
+      --ssh-sky:       #0077C8;
+      --ssh-light:     #E8F1FB;
+      --bg:            #F0F4F9;
+      --bg-card:       #FFFFFF;
+      --text-primary:  #141B2D;
+      --text-secondary:#3D4A63;
+      --text-muted:    #7A8499;
+      --border:        #DDE3EE;
+      --border-light:  #EDF0F7;
+      --p-high:        #D93025;
+      --p-medium:      #EA8600;
+      --p-low:         #1A7A3F;
+      --completed:     #9BA3B5;
+      --shadow-sm:     0 1px 3px rgba(0,48,135,0.08);
+      --shadow-md:     0 4px 16px rgba(0,48,135,0.10);
+      --shadow-lg:     0 8px 32px rgba(0,48,135,0.14);
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-primary);
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px 80px;
+    }
+
+    /* ─────────────────────────────
+       HERO HEADER
+    ───────────────────────────── */
+    .hero {
+      width: 100%;
+      background: linear-gradient(135deg, #001f5b 0%, #003087 45%, #0054A6 100%);
+      display: flex;
       justify-content: center;
-      padding: 48px 16px 80px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
     }
 
+    /* subtle grid overlay */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .hero-inner {
+      width: 100%; max-width: 680px;
+      padding: 28px 0 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      position: relative; z-index: 1;
+    }
+
+    .hero-text { flex: 1; padding-bottom: 28px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 20px;
+      padding: 4px 12px 4px 8px;
+      font-size: 11px; font-weight: 600;
+      color: rgba(255,255,255,.85);
+      letter-spacing: .3px;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #5CE0D8;
+      box-shadow: 0 0 6px #5CE0D8;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.6; transform:scale(.85); }
+    }
+
+    .hero-title {
+      font-size: 24px; font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .hero-title span { color: #79C2F5; }
+
+    .hero-subtitle {
+      font-size: 13px; color: rgba(255,255,255,.6);
+      font-weight: 400; letter-spacing: .2px;
+      margin-bottom: 18px;
+    }
+
+    .hero-chips { display: flex; gap: 8px; }
+
+    .hero-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px; padding: 6px 12px;
+      font-size: 12px; color: #fff; font-weight: 500;
+    }
+    .hero-chip-num { font-size: 18px; font-weight: 700; line-height: 1; }
+    .hero-chip-num.accent  { color: #FFB74D; }
+    .hero-chip-num.success { color: #69E09C; }
+
+    /* Hospital SVG illustration */
+    .hero-illus {
+      width: 190px;
+      flex-shrink: 0;
+      align-self: flex-end;
+    }
+
+    /* ─────────────────────────────
+       MAIN CONTAINER
+    ───────────────────────────── */
     .container { width: 100%; max-width: 640px; }
-
-    /* ── Header ── */
-    header { margin-bottom: 28px; }
-
-    header h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; }
-
-    .header-meta { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
-
-    .stat-chip {
-      font-size: 12px; padding: 3px 10px;
-      border-radius: 20px; font-weight: 500;
-    }
-    .stat-chip.remaining { background: #fef3e2; color: #d68910; }
-    .stat-chip.done      { background: #e8f5e9; color: #2e7d32; }
 
     /* ── Input card ── */
     .input-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 4px rgba(20,20,19,0.04);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 14px; }
 
     .input-row input[type="text"] {
-      flex: 1; padding: 10px 13px;
-      border: 1px solid var(--border); border-radius: 8px;
-      background: var(--bg-primary); font-family: inherit;
+      flex: 1; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg); font-family: inherit;
       font-size: 14px; color: var(--text-primary);
-      outline: none; transition: border-color 0.15s;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .input-row input[type="text"]:focus { border-color: var(--accent); }
+    .input-row input[type="text"]:focus {
+      border-color: var(--ssh-sky);
+      box-shadow: 0 0 0 3px rgba(0,119,200,.12);
+    }
     .input-row input[type="text"]::placeholder { color: var(--text-muted); }
 
     .btn-add {
-      padding: 10px 18px; background: var(--accent); color: #fff;
-      border: none; border-radius: 8px; font-family: inherit;
-      font-size: 14px; font-weight: 500; cursor: pointer;
-      transition: background 0.15s; white-space: nowrap;
+      padding: 11px 20px; background: var(--ssh-navy); color: #fff;
+      border: none; border-radius: 10px; font-family: inherit;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      white-space: nowrap; letter-spacing: .2px;
     }
-    .btn-add:hover { background: var(--accent-hover); }
+    .btn-add:hover {
+      background: var(--ssh-blue);
+      box-shadow: 0 4px 12px rgba(0,48,135,.30);
+    }
+    .btn-add:active { transform: scale(.97); }
 
-    .options-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .options-row label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+    .options-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .opt-label {
+      font-size: 11px; font-weight: 600;
+      color: var(--text-muted); white-space: nowrap;
+      letter-spacing: .5px; text-transform: uppercase;
+    }
 
     .priority-group { display: flex; gap: 5px; }
 
     .priority-btn {
       display: flex; align-items: center; gap: 5px;
-      padding: 5px 11px; border-radius: 20px;
-      border: 1.5px solid var(--border); background: var(--bg-primary);
+      padding: 5px 12px; border-radius: 20px;
+      border: 1.5px solid var(--border); background: var(--bg);
       font-family: inherit; font-size: 12px; font-weight: 500;
       color: var(--text-secondary); cursor: pointer; transition: all 0.15s;
     }
@@ -99,38 +199,60 @@
     .priority-btn[data-priority="high"]   .dot { background: var(--p-high); }
     .priority-btn[data-priority="medium"] .dot { background: var(--p-medium); }
     .priority-btn[data-priority="low"]    .dot { background: var(--p-low); }
-    .priority-btn[data-priority="high"].active   { border-color:var(--p-high);   color:var(--p-high);   background:#fff5f5; }
-    .priority-btn[data-priority="medium"].active { border-color:var(--p-medium); color:var(--p-medium); background:#fff8f0; }
-    .priority-btn[data-priority="low"].active    { border-color:var(--p-low);    color:var(--p-low);    background:#f0fdf4; }
+    .priority-btn[data-priority="high"].active   { border-color:var(--p-high);   color:var(--p-high);   background:#FEF2F2; }
+    .priority-btn[data-priority="medium"].active { border-color:var(--p-medium); color:var(--p-medium); background:#FFF8EE; }
+    .priority-btn[data-priority="low"].active    { border-color:var(--p-low);    color:var(--p-low);    background:#F0FDF4; }
 
     .divider-v { width: 1px; height: 20px; background: var(--border); }
 
     input[type="date"] {
       padding: 5px 10px; border: 1.5px solid var(--border); border-radius: 8px;
-      background: var(--bg-primary); font-family: inherit;
+      background: var(--bg); font-family: inherit;
       font-size: 12px; color: var(--text-secondary);
       outline: none; cursor: pointer; transition: border-color 0.15s;
     }
-    input[type="date"]:focus { border-color: var(--accent); }
+    input[type="date"]:focus { border-color: var(--ssh-sky); }
+
+    .duration-group { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    .dur-btn {
+      padding: 4px 11px; border-radius: 20px;
+      border: 1.5px solid var(--border); background: var(--bg);
+      font-family: inherit; font-size: 12px; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .dur-btn:hover { border-color: var(--ssh-sky); color: var(--ssh-sky); }
+    .dur-btn.active {
+      border-color: var(--ssh-navy); color: var(--ssh-navy);
+      background: var(--ssh-light); font-weight: 600;
+    }
 
     /* ── Filter tabs ── */
     .filter-row {
-      display: flex; border-bottom: 1px solid var(--border); margin-bottom: 4px;
+      display: flex; gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 5px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
     .filter-btn {
-      padding: 8px 16px; border: none; background: none;
-      font-family: inherit; font-size: 13px; color: var(--text-muted);
-      cursor: pointer; border-bottom: 2px solid transparent;
-      margin-bottom: -1px; transition: all 0.15s;
+      flex: 1; padding: 7px 8px; border: none; background: transparent;
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      color: var(--text-muted); cursor: pointer; border-radius: 8px;
+      transition: all 0.15s; white-space: nowrap;
     }
-    .filter-btn:hover { color: var(--text-primary); }
-    .filter-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+    .filter-btn:hover { color: var(--text-primary); background: var(--bg); }
+    .filter-btn.active {
+      color: var(--ssh-navy); background: var(--ssh-light);
+      font-weight: 600;
+    }
 
-    /* ── Date group (list view) ── */
-    .date-group { margin-top: 16px; }
+    /* ── Date group ── */
+    .date-group { margin-top: 14px; }
     .date-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
     .date-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
-    .date-label.today   { color: var(--accent); }
+    .date-label.today   { color: var(--ssh-sky); }
     .date-label.overdue { color: var(--p-high); }
     .date-line  { flex: 1; height: 1px; background: var(--border-light); }
     .date-count { font-size: 11px; color: var(--text-muted); }
@@ -140,25 +262,31 @@
 
     .todo-item {
       display: flex; align-items: center; gap: 12px;
-      padding: 11px 12px 11px 10px;
-      border-left: 3px solid transparent; border-radius: 4px;
-      background: var(--bg-card); margin-bottom: 4px;
-      transition: box-shadow 0.15s; animation: fadeIn 0.15s ease;
+      padding: 12px 14px 12px 12px;
+      border-left: 3px solid transparent; border-radius: 10px;
+      background: var(--bg-card); margin-bottom: 6px;
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      transition: box-shadow 0.15s, transform 0.1s;
+      animation: fadeIn 0.15s ease;
     }
-    .todo-item:hover { box-shadow: 0 1px 6px rgba(20,20,19,0.07); }
+    .todo-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
 
     @keyframes fadeIn {
-      from { opacity:0; transform:translateY(-3px); }
+      from { opacity:0; transform:translateY(-4px); }
       to   { opacity:1; transform:translateY(0); }
     }
 
     .todo-item[data-priority="high"]   { border-left-color: var(--p-high); }
     .todo-item[data-priority="medium"] { border-left-color: var(--p-medium); }
     .todo-item[data-priority="low"]    { border-left-color: var(--p-low); }
-    .todo-item.completed               { border-left-color: var(--border); background: var(--bg-primary); }
+    .todo-item.completed               { border-left-color: var(--border); background: var(--bg); opacity: .75; }
 
     .checkbox {
-      width: 18px; height: 18px; border-radius: 50%;
+      width: 20px; height: 20px; border-radius: 50%;
       border: 2px solid var(--border); flex-shrink: 0;
       cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: all 0.15s;
@@ -166,9 +294,9 @@
     .todo-item[data-priority="high"]:not(.completed)   .checkbox { border-color: var(--p-high); }
     .todo-item[data-priority="medium"]:not(.completed) .checkbox { border-color: var(--p-medium); }
     .todo-item[data-priority="low"]:not(.completed)    .checkbox { border-color: var(--p-low); }
-    .todo-item.completed .checkbox { background: var(--border); border-color: var(--border); }
+    .todo-item.completed .checkbox { background: var(--ssh-sky); border-color: var(--ssh-sky); }
 
-    .checkbox-icon { display:none; color:#fff; font-size:10px; font-weight:700; }
+    .checkbox-icon { display:none; color:#fff; font-size:11px; font-weight:800; }
     .todo-item.completed .checkbox-icon { display: block; }
 
     .todo-content { flex: 1; min-width: 0; }
@@ -176,230 +304,203 @@
     .todo-text { font-size: 14px; color: var(--text-primary); line-height: 1.5; word-break: break-word; }
     .todo-item.completed .todo-text { text-decoration: line-through; color: var(--completed); }
 
+    .dur-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11px; color: var(--ssh-blue);
+      background: var(--ssh-light); border-radius: 10px;
+      padding: 2px 8px; flex-shrink: 0; white-space: nowrap;
+    }
+    .todo-item.completed .dur-badge { opacity: 0.5; }
+
     .priority-pill {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 600; padding: 2px 8px;
+      font-size: 11px; font-weight: 600; padding: 3px 9px;
       border-radius: 20px; flex-shrink: 0;
     }
     .priority-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
-    .priority-pill.high   { background: #fde8e8; color: var(--p-high); }
-    .priority-pill.medium { background: #fef3e2; color: var(--p-medium); }
-    .priority-pill.low    { background: #e8f5e9; color: var(--p-low); }
+    .priority-pill.high   { background: #FEF2F2; color: var(--p-high); }
+    .priority-pill.medium { background: #FFF8EE; color: var(--p-medium); }
+    .priority-pill.low    { background: #F0FDF4; color: var(--p-low); }
     .priority-pill.high   .dot { background: var(--p-high); }
     .priority-pill.medium .dot { background: var(--p-medium); }
     .priority-pill.low    .dot { background: var(--p-low); }
-    .todo-item.completed .priority-pill { background: var(--bg-secondary); color: var(--text-muted); }
+    .todo-item.completed .priority-pill { background: var(--border-light); color: var(--text-muted); }
     .todo-item.completed .priority-pill .dot { background: var(--text-muted); }
 
     .btn-delete {
       background: none; border: none; color: var(--text-muted);
-      cursor: pointer; padding: 4px 6px; border-radius: 4px;
-      font-size: 15px; line-height: 1; opacity: 0;
-      transition: opacity 0.15s, color 0.15s; flex-shrink: 0;
+      cursor: pointer; padding: 4px 6px; border-radius: 6px;
+      font-size: 16px; line-height: 1; opacity: 0;
+      transition: opacity 0.15s, color 0.15s;
     }
     .todo-item:hover .btn-delete { opacity: 1; }
     .btn-delete:hover { color: var(--p-high); }
 
     /* ── Empty state ── */
-    .empty { text-align: center; padding: 48px 0; color: var(--text-muted); font-size: 14px; }
-    .empty-icon { font-size: 32px; margin-bottom: 10px; }
+    .empty {
+      text-align: center; padding: 52px 0; color: var(--text-muted); font-size: 14px;
+    }
+    .empty-icon { font-size: 36px; margin-bottom: 12px; }
 
     /* ── Footer ── */
     footer {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+      margin-top: 20px; padding: 14px 0 0;
+      border-top: 1px solid var(--border);
     }
     footer .count { font-size: 12px; color: var(--text-muted); }
 
     .btn-clear {
       background: none; border: none; font-family: inherit;
-      font-size: 12px; color: var(--text-muted); cursor: pointer; transition: color 0.15s;
+      font-size: 12px; color: var(--text-muted); cursor: pointer;
+      transition: color 0.15s;
     }
     .btn-clear:hover { color: var(--p-high); }
     .btn-clear:disabled { opacity: 0.3; cursor: default; }
 
-    /* ── Duration selector ── */
-    .duration-group { display: flex; gap: 4px; flex-wrap: wrap; }
-
-    .dur-btn {
-      padding: 4px 10px; border-radius: 20px;
-      border: 1.5px solid var(--border); background: var(--bg-primary);
-      font-family: inherit; font-size: 12px; color: var(--text-secondary);
-      cursor: pointer; transition: all 0.15s; white-space: nowrap;
-    }
-    .dur-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .dur-btn.active { border-color: var(--accent); color: var(--accent); background: #fff3ef; font-weight: 600; }
-
-    /* Duration badge on todo items */
-    .dur-badge {
-      display: inline-flex; align-items: center; gap: 3px;
-      font-size: 11px; color: var(--text-muted);
-      background: var(--bg-secondary); border-radius: 10px;
-      padding: 2px 7px; flex-shrink: 0; white-space: nowrap;
-    }
-    .dur-badge svg { flex-shrink: 0; }
-    .todo-item.completed .dur-badge { opacity: 0.5; }
-
-    /* Duration in week view */
-    .week-todo-dur {
-      font-size: 11px; color: var(--text-muted);
-      flex-shrink: 0; white-space: nowrap;
-    }
-
-    /* Week stat — total estimated time */
-    .week-time-wrap {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 16px; margin-bottom: 20px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .week-time-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
-    .week-time-val   { font-size: 14px; color: var(--accent); font-weight: 600; }
-
     /* ════════════════════════════
        ── Weekly Dashboard ──
     ════════════════════════════ */
-
-    /* Week navigation */
     .week-nav {
       display: flex; align-items: center; justify-content: space-between;
-      margin: 16px 0 20px; gap: 8px;
+      margin: 0 0 18px; gap: 8px;
     }
-
     .week-nav-btn {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 12px;
+      border-radius: 9px; padding: 7px 14px;
       font-family: inherit; font-size: 13px; color: var(--text-secondary);
       cursor: pointer; transition: all 0.15s; white-space: nowrap;
+      box-shadow: var(--shadow-sm);
     }
-    .week-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .week-nav-btn:hover { border-color: var(--ssh-sky); color: var(--ssh-sky); }
 
     .week-title {
       text-align: center; flex: 1;
-      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      font-size: 14px; font-weight: 700; color: var(--text-primary);
     }
-
     .week-today-btn {
-      background: none; border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 12px; font-family: inherit; font-size: 12px;
-      color: var(--text-muted); cursor: pointer; transition: all 0.15s;
-    }
-    .week-today-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Weekly summary bar */
-    .week-summary {
-      display: flex; gap: 8px; margin-bottom: 20px;
+      background: var(--ssh-light); border: 1px solid var(--ssh-sky);
+      border-radius: 9px; padding: 7px 14px;
+      font-family: inherit; font-size: 12px; color: var(--ssh-navy);
+      cursor: pointer; font-weight: 600;
     }
 
+    /* Weekly summary */
+    .week-summary { display: flex; gap: 8px; margin-bottom: 14px; }
     .week-stat {
       flex: 1; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 14px; text-align: center;
+      border-radius: 12px; padding: 14px; text-align: center;
+      box-shadow: var(--shadow-sm);
     }
     .week-stat .ws-num {
-      font-size: 22px; font-weight: 600; color: var(--text-primary); line-height: 1;
+      font-size: 24px; font-weight: 700; color: var(--text-primary); line-height: 1;
     }
-    .week-stat .ws-num.accent  { color: var(--accent); }
+    .week-stat .ws-num.accent  { color: var(--p-medium); }
     .week-stat .ws-num.success { color: var(--p-low); }
-    .week-stat .ws-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .week-stat .ws-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
 
-    /* Week progress bar */
+    .week-time-wrap {
+      background: linear-gradient(135deg, var(--ssh-navy) 0%, var(--ssh-blue) 100%);
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+    .week-time-label { font-size: 12px; color: rgba(255,255,255,.8); font-weight: 600; }
+    .week-time-val   { font-size: 15px; color: #79C2F5; font-weight: 700; }
+
     .week-progress-wrap {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px; margin-bottom: 20px;
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
     .week-progress-header {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
     }
     .week-progress-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-    .week-progress-pct   { font-size: 12px; color: var(--text-muted); }
+    .week-progress-pct   { font-size: 12px; font-weight: 700; color: var(--ssh-navy); }
 
     .progress-track {
-      height: 6px; background: var(--border-light); border-radius: 3px; overflow: hidden;
+      height: 7px; background: var(--border-light); border-radius: 4px; overflow: hidden;
     }
     .progress-fill {
-      height: 100%; border-radius: 3px; background: var(--p-low);
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--ssh-sky), var(--p-low));
       transition: width 0.4s ease;
     }
-    .progress-fill.warn { background: var(--p-medium); }
-    .progress-fill.good { background: var(--p-low); }
+    .progress-fill.warn { background: linear-gradient(90deg, var(--p-medium), var(--ssh-sky)); }
+    .progress-fill.low  { background: var(--border); }
 
     /* Day cards */
     .day-card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
-      transition: box-shadow 0.15s;
+      border-radius: 14px; margin-bottom: 10px; overflow: hidden;
+      transition: box-shadow 0.15s, transform 0.1s;
+      box-shadow: var(--shadow-sm);
     }
-    .day-card:hover { box-shadow: 0 2px 10px rgba(20,20,19,0.07); }
-    .day-card.today-card { border-color: var(--accent); }
-    .day-card.overdue-card { border-color: #f5c6c2; }
+    .day-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .day-card.today-card { border-color: var(--ssh-sky); }
+    .day-card.overdue-card { border-color: #FBBCBA; }
 
     .day-card-header {
-      display: flex; align-items: center; gap: 10px;
-      padding: 12px 14px 10px;
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px 10px;
       border-bottom: 1px solid var(--border-light);
     }
-
     .day-badge {
-      display: flex; flex-direction: column; align-items: center;
-      min-width: 36px;
+      display: flex; flex-direction: column; align-items: center; min-width: 38px;
     }
     .day-dow {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      color: var(--text-muted); letter-spacing: 0.5px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      color: var(--text-muted); letter-spacing: 0.8px;
     }
     .day-date-num {
-      font-size: 20px; font-weight: 600; color: var(--text-primary); line-height: 1.1;
+      font-size: 21px; font-weight: 700; color: var(--text-primary); line-height: 1.15;
     }
-
-    .day-card.today-card .day-dow      { color: var(--accent); }
+    .day-card.today-card .day-dow { color: var(--ssh-sky); }
     .day-card.today-card .day-date-num {
-      color: #fff; background: var(--accent);
-      border-radius: 50%; width: 32px; height: 32px;
+      color: #fff; background: var(--ssh-navy);
+      border-radius: 50%; width: 34px; height: 34px;
       display: flex; align-items: center; justify-content: center;
       font-size: 16px;
     }
     .day-card.overdue-card .day-date-num { color: var(--p-high); }
     .day-card.overdue-card .day-dow      { color: var(--p-high); }
+    .day-card.weekend .day-dow,
+    .day-card.weekend .day-date-num      { color: var(--p-high); }
+    .day-card.today-card.weekend .day-date-num { color: #fff; }
 
     .day-card-info { flex: 1; }
-
-    .day-card-meta {
-      display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
-    }
+    .day-card-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
     .day-tag {
-      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px;
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+      letter-spacing: .3px;
     }
-    .day-tag.today-tag   { background: #fef3e2; color: var(--accent); }
-    .day-tag.overdue-tag { background: #fde8e8; color: var(--p-high); }
+    .day-tag.today-tag   { background: var(--ssh-light); color: var(--ssh-navy); }
+    .day-tag.overdue-tag { background: #FEF2F2; color: var(--p-high); }
 
-    .day-prog-row {
-      display: flex; align-items: center; gap: 8px;
-    }
+    .day-prog-row { display: flex; align-items: center; gap: 8px; }
     .day-prog-track {
       flex: 1; height: 4px; background: var(--border-light);
       border-radius: 2px; overflow: hidden;
     }
     .day-prog-fill {
-      height: 100%; border-radius: 2px; background: var(--p-low);
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, var(--ssh-sky), var(--p-low));
       transition: width 0.3s ease;
     }
     .day-prog-fill.partial { background: var(--p-medium); }
-    .day-prog-text {
-      font-size: 11px; color: var(--text-muted); white-space: nowrap;
-    }
+    .day-prog-text { font-size: 11px; color: var(--text-muted); white-space: nowrap; font-weight: 500; }
 
-    /* Compact todo rows in week view */
     .day-card-body { padding: 4px 0; }
 
     .week-todo-row {
       display: flex; align-items: center; gap: 8px;
-      padding: 7px 14px; cursor: pointer; transition: background 0.1s;
+      padding: 8px 16px; cursor: pointer; transition: background 0.1s;
     }
-    .week-todo-row:hover { background: var(--bg-secondary); }
+    .week-todo-row:hover { background: var(--ssh-light); }
     .week-todo-row:last-child { margin-bottom: 4px; }
 
-    .week-todo-dot {
-      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-    }
+    .week-todo-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .week-todo-dot.high   { background: var(--p-high); }
     .week-todo-dot.medium { background: var(--p-medium); }
     .week-todo-dot.low    { background: var(--p-low); }
@@ -411,60 +512,134 @@
     }
     .week-todo-text.done-text { text-decoration: line-through; color: var(--completed); }
 
-    .week-todo-check {
-      font-size: 10px; color: var(--p-low); font-weight: 700; flex-shrink: 0;
-    }
+    .week-todo-dur  { font-size: 11px; color: var(--ssh-blue); flex-shrink: 0; font-weight: 500; }
+    .week-todo-check { font-size: 11px; color: var(--p-low); font-weight: 800; flex-shrink: 0; }
 
     .day-empty {
-      padding: 12px 14px;
-      font-size: 12px; color: var(--text-muted);
-      font-style: italic;
+      padding: 12px 16px;
+      font-size: 12px; color: var(--text-muted); font-style: italic;
     }
 
-    /* Weekend day style */
-    .day-card.weekend .day-dow,
-    .day-card.weekend .day-date-num { color: var(--p-high); }
-    .day-card.today-card.weekend .day-date-num { color: #fff; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
   </style>
 </head>
 <body>
-<div class="container">
 
-  <header>
-    <h1>TODO</h1>
-    <div class="header-meta">
-      <span class="stat-chip remaining" id="chip-remaining">진행중 0</span>
-      <span class="stat-chip done"      id="chip-done">완료 0</span>
+<!-- ════ HERO HEADER ════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        삼성서울병원 · 개인정보보호팀
+      </div>
+      <div class="hero-title">업무 <span>관리</span> 시스템</div>
+      <div class="hero-subtitle">Samsung Seoul Hospital — Task Management</div>
+      <div class="hero-chips">
+        <div class="hero-chip">
+          <div>
+            <div class="hero-chip-num accent" id="chip-active-num">0</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:1px">진행중</div>
+          </div>
+        </div>
+        <div class="hero-chip">
+          <div>
+            <div class="hero-chip-num success" id="chip-done-num">0</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:1px">완료</div>
+          </div>
+        </div>
+        <div class="hero-chip">
+          <div>
+            <div class="hero-chip-num" id="chip-total-num">0</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:1px">전체</div>
+          </div>
+        </div>
+      </div>
     </div>
-  </header>
+
+    <!-- Hospital illustration (SVG) -->
+    <svg class="hero-illus" viewBox="0 0 190 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground -->
+      <rect x="0" y="148" width="190" height="12" rx="2" fill="rgba(255,255,255,.08)"/>
+      <!-- Main building body -->
+      <rect x="30" y="60" width="130" height="88" rx="4" fill="rgba(255,255,255,.10)"/>
+      <!-- Building facade lines -->
+      <rect x="30" y="72" width="130" height="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="30" y="84" width="130" height="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="30" y="96" width="130" height="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="30" y="108" width="130" height="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="30" y="120" width="130" height="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="30" y="132" width="130" height="1" fill="rgba(255,255,255,.08)"/>
+      <!-- Vertical dividers -->
+      <rect x="67" y="60" width="1" height="88" fill="rgba(255,255,255,.08)"/>
+      <rect x="104" y="60" width="1" height="88" fill="rgba(255,255,255,.08)"/>
+      <rect x="141" y="60" width="1" height="88" fill="rgba(255,255,255,.08)"/>
+      <!-- Windows lit -->
+      <rect x="37" y="65" width="22" height="14" rx="2" fill="rgba(121,194,245,.35)"/>
+      <rect x="73" y="65" width="22" height="14" rx="2" fill="rgba(121,194,245,.25)"/>
+      <rect x="109" y="65" width="22" height="14" rx="2" fill="rgba(121,194,245,.35)"/>
+      <rect x="145" y="65" width="22" height="14" rx="2" fill="rgba(121,194,245,.20)"/>
+      <rect x="37" y="88" width="22" height="14" rx="2" fill="rgba(121,194,245,.20)"/>
+      <rect x="73" y="88" width="22" height="14" rx="2" fill="rgba(121,194,245,.35)"/>
+      <rect x="109" y="88" width="22" height="14" rx="2" fill="rgba(255,255,255,.20)"/>
+      <rect x="145" y="88" width="22" height="14" rx="2" fill="rgba(121,194,245,.28)"/>
+      <rect x="37" y="112" width="22" height="14" rx="2" fill="rgba(121,194,245,.30)"/>
+      <rect x="73" y="112" width="22" height="14" rx="2" fill="rgba(255,255,255,.15)"/>
+      <rect x="145" y="112" width="22" height="14" rx="2" fill="rgba(121,194,245,.22)"/>
+      <!-- Entrance -->
+      <rect x="85" y="122" width="30" height="26" rx="3" fill="rgba(255,255,255,.15)"/>
+      <rect x="85" y="122" width="30" height="26" rx="3" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <!-- Rooftop -->
+      <rect x="30" y="52" width="130" height="10" rx="3" fill="rgba(255,255,255,.12)"/>
+      <!-- Penthouse -->
+      <rect x="70" y="32" width="50" height="22" rx="3" fill="rgba(255,255,255,.12)"/>
+      <rect x="70" y="32" width="50" height="22" rx="3" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+      <!-- Medical cross on building top -->
+      <rect x="91" y="10" width="8" height="24" rx="2" fill="#5CE0D8"/>
+      <rect x="83" y="18" width="24" height="8" rx="2" fill="#5CE0D8"/>
+      <circle cx="95" cy="22" r="13" fill="none" stroke="#5CE0D8" stroke-width="1.5" opacity=".5"/>
+      <!-- Stars/ambient -->
+      <circle cx="20" cy="20" r="1.5" fill="rgba(255,255,255,.4)"/>
+      <circle cx="170" cy="12" r="1"   fill="rgba(255,255,255,.3)"/>
+      <circle cx="10"  cy="45" r="1"   fill="rgba(255,255,255,.2)"/>
+      <circle cx="180" cy="40" r="1.5" fill="rgba(255,255,255,.3)"/>
+    </svg>
+  </div>
+</div>
+<!-- ════ HERO END ════ -->
+
+<div class="container">
 
   <!-- Input card -->
   <div class="input-card">
     <div class="input-row">
       <input type="text" id="todo-input" placeholder="새 할 일을 입력하세요..." autocomplete="off">
-      <button class="btn-add" onclick="addTodo()">추가</button>
+      <button class="btn-add" onclick="addTodo()">+ 추가</button>
     </div>
     <div class="options-row">
-      <label>우선순위</label>
+      <span class="opt-label">우선순위</span>
       <div class="priority-group">
         <button class="priority-btn" data-priority="high"   onclick="selectPriority(this)"><span class="dot"></span>높음</button>
         <button class="priority-btn active" data-priority="medium" onclick="selectPriority(this)"><span class="dot"></span>보통</button>
         <button class="priority-btn" data-priority="low"   onclick="selectPriority(this)"><span class="dot"></span>낮음</button>
       </div>
       <div class="divider-v"></div>
-      <label>날짜</label>
+      <span class="opt-label">날짜</span>
       <input type="date" id="due-date">
     </div>
     <div class="options-row" style="margin-top:10px;">
-      <label>예상 시간</label>
+      <span class="opt-label">예상 시간</span>
       <div class="duration-group">
-        <button class="dur-btn active" data-dur=""      onclick="selectDur(this)">없음</button>
-        <button class="dur-btn"        data-dur="15분"  onclick="selectDur(this)">15분</button>
-        <button class="dur-btn"        data-dur="30분"  onclick="selectDur(this)">30분</button>
-        <button class="dur-btn"        data-dur="1시간" onclick="selectDur(this)">1시간</button>
-        <button class="dur-btn"        data-dur="2시간" onclick="selectDur(this)">2시간</button>
+        <button class="dur-btn active" data-dur=""       onclick="selectDur(this)">없음</button>
+        <button class="dur-btn"        data-dur="15분"   onclick="selectDur(this)">15분</button>
+        <button class="dur-btn"        data-dur="30분"   onclick="selectDur(this)">30분</button>
+        <button class="dur-btn"        data-dur="1시간"  onclick="selectDur(this)">1시간</button>
+        <button class="dur-btn"        data-dur="2시간"  onclick="selectDur(this)">2시간</button>
         <button class="dur-btn"        data-dur="반나절" onclick="selectDur(this)">반나절</button>
-        <button class="dur-btn"        data-dur="하루"  onclick="selectDur(this)">하루</button>
+        <button class="dur-btn"        data-dur="하루"   onclick="selectDur(this)">하루</button>
       </div>
     </div>
   </div>
@@ -474,7 +649,7 @@
     <button class="filter-btn active" data-filter="all"       onclick="setFilter(this)">전체</button>
     <button class="filter-btn"        data-filter="active"    onclick="setFilter(this)">진행중</button>
     <button class="filter-btn"        data-filter="completed" onclick="setFilter(this)">완료</button>
-    <button class="filter-btn"        data-filter="week"      onclick="setFilter(this)">주간</button>
+    <button class="filter-btn"        data-filter="week"      onclick="setFilter(this)">주간 대시보드</button>
   </div>
 
   <!-- List / Week view -->
@@ -486,16 +661,16 @@
   </footer>
 
 </div>
+
 <script>
   const STORAGE_KEY = 'todos_v2';
 
   let todos          = [];
   let currentFilter  = 'all';
   let currentPriority= 'medium';
-  let currentDur     = '';   // estimated duration
-  let weekOffset     = 0;   // 0 = current week
+  let currentDur     = '';
+  let weekOffset     = 0;
 
-  // Duration → minutes (for summing)
   const DUR_MINUTES = { '15분':15, '30분':30, '1시간':60, '2시간':120, '반나절':240, '하루':480 };
 
   function fmtTotalDur(mins) {
@@ -507,16 +682,13 @@
 
   const PRIORITY_LABEL = { high: '높음', medium: '보통', low: '낮음' };
   const DOW_KO         = ['일', '월', '화', '수', '목', '금', '토'];
-  const DOW_SHORT      = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
-  /* ── Storage ── */
   function load() {
     try { todos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
     catch { todos = []; }
   }
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(todos)); }
 
-  /* ── Date helpers ── */
   function todayStr() { return new Date().toLocaleDateString('sv'); }
 
   function addDays(dateStr, n) {
@@ -526,11 +698,11 @@
   }
 
   function getMondayOfWeek(offset) {
-    const today   = new Date();
-    const dow     = today.getDay();
-    const diffToMon = dow === 0 ? -6 : 1 - dow;
-    const mon     = new Date(today);
-    mon.setDate(today.getDate() + diffToMon + offset * 7);
+    const today = new Date();
+    const dow   = today.getDay();
+    const diff  = dow === 0 ? -6 : 1 - dow;
+    const mon   = new Date(today);
+    mon.setDate(today.getDate() + diff + offset * 7);
     return mon.toLocaleDateString('sv');
   }
 
@@ -545,18 +717,12 @@
     const tmrw  = addDays(today, 1);
     if (dateStr === today) return '오늘';
     if (dateStr === tmrw)  return '내일';
-    const d   = new Date(dateStr + 'T00:00:00');
+    const d = new Date(dateStr + 'T00:00:00');
     return `${d.getMonth()+1}월 ${d.getDate()}일 (${DOW_KO[d.getDay()]})`;
   }
 
   function isOverdue(dateStr) { return dateStr && dateStr < todayStr(); }
 
-  function fmtMonthDay(dateStr) {
-    const d = new Date(dateStr + 'T00:00:00');
-    return `${d.getMonth()+1}/${d.getDate()}`;
-  }
-
-  /* ── Actions ── */
   function addTodo() {
     const input = document.getElementById('todo-input');
     const text  = input.value.trim();
@@ -612,16 +778,15 @@
   function shiftWeek(delta) { weekOffset += delta; render(); }
   function goThisWeek()     { weekOffset  = 0;     render(); }
 
-  /* ── Render dispatcher ── */
   function render() {
     const activeCount    = todos.filter(t => !t.completed).length;
     const completedCount = todos.filter(t =>  t.completed).length;
 
-    document.getElementById('chip-remaining').textContent = `진행중 ${activeCount}`;
-    document.getElementById('chip-done').textContent      = `완료 ${completedCount}`;
+    document.getElementById('chip-active-num').textContent = activeCount;
+    document.getElementById('chip-done-num').textContent   = completedCount;
+    document.getElementById('chip-total-num').textContent  = todos.length;
 
     const footer = document.getElementById('main-footer');
-
     if (currentFilter === 'week') {
       footer.style.display = 'none';
       renderWeek();
@@ -634,11 +799,9 @@
     }
   }
 
-  /* ── List view ── */
   function renderList() {
     const container = document.getElementById('todo-list');
-
-    const filtered = todos.filter(t => {
+    const filtered  = todos.filter(t => {
       if (currentFilter === 'active')    return !t.completed;
       if (currentFilter === 'completed') return  t.completed;
       return true;
@@ -650,12 +813,11 @@
           <div class="empty-icon">✓</div>
           ${currentFilter === 'completed' ? '완료된 항목이 없습니다.' :
             currentFilter === 'active'    ? '모든 할 일을 완료했습니다!' :
-                                           '할 일을 추가해 보세요.'}
+                                            '할 일을 추가해 보세요.'}
         </div>`;
       return;
     }
 
-    // Group by date
     const groups = {};
     filtered.forEach(t => {
       const key = t.dueDate || '';
@@ -690,8 +852,7 @@
                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                </svg>${todo.duration}
-             </span>`
-          : '';
+             </span>` : '';
         return `
         <li class="todo-item ${todo.completed ? 'completed' : ''}" data-priority="${todo.priority}">
           <div class="checkbox" onclick="toggleTodo(${todo.id})">
@@ -720,7 +881,6 @@
     }).join('');
   }
 
-  /* ── Weekly dashboard ── */
   function renderWeek() {
     const container  = document.getElementById('todo-list');
     const weekDates  = getWeekDates(weekOffset);
@@ -728,7 +888,6 @@
     const mondayDate = weekDates[0];
     const sundayDate = weekDates[6];
 
-    // Header title
     const monD = new Date(mondayDate + 'T00:00:00');
     const sunD = new Date(sundayDate + 'T00:00:00');
     const weekLabel =
@@ -736,24 +895,20 @@
         ? `${monD.getMonth()+1}월 ${monD.getDate()}일 – ${sunD.getDate()}일`
         : `${monD.getMonth()+1}/${monD.getDate()} – ${sunD.getMonth()+1}/${sunD.getDate()}`;
 
-    // Filter todos in this week
-    const weekTodos = todos.filter(t => t.dueDate >= mondayDate && t.dueDate <= sundayDate);
+    const weekTodos  = todos.filter(t => t.dueDate >= mondayDate && t.dueDate <= sundayDate);
     const wTotal     = weekTodos.length;
     const wDone      = weekTodos.filter(t => t.completed).length;
     const wActive    = wTotal - wDone;
     const wPct       = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
-    const fillClass  = wPct === 100 ? 'good' : wPct >= 50 ? '' : 'partial';
+    const fillClass  = wPct === 100 ? '' : wPct >= 50 ? 'warn' : 'low';
 
-    // Total estimated time for the week
-    const wTotalMins = weekTodos.reduce((sum, t) => sum + (DUR_MINUTES[t.duration] || 0), 0);
-    const wDoneMins  = weekTodos.filter(t => t.completed).reduce((sum, t) => sum + (DUR_MINUTES[t.duration] || 0), 0);
+    const wTotalMins = weekTodos.reduce((s, t) => s + (DUR_MINUTES[t.duration] || 0), 0);
+    const wDoneMins  = weekTodos.filter(t => t.completed).reduce((s, t) => s + (DUR_MINUTES[t.duration] || 0), 0);
 
-    // Build day cards
     const P_ORDER = { high: 0, medium: 1, low: 2 };
-
     const dayCards = weekDates.map(dateStr => {
       const d       = new Date(dateStr + 'T00:00:00');
-      const dow     = d.getDay();           // 0=Sun,6=Sat
+      const dow     = d.getDay();
       const isToday = dateStr === today;
       const overdue = isOverdue(dateStr);
       const isWeekend = dow === 0 || dow === 6;
@@ -765,28 +920,29 @@
           return P_ORDER[a.priority] - P_ORDER[b.priority];
         });
 
-      const total = dayTodos.length;
-      const done  = dayTodos.filter(t => t.completed).length;
-      const pct   = total ? Math.round((done / total) * 100) : 0;
-      const dayFill = pct === 100 ? 'good' : '';
+      const total   = dayTodos.length;
+      const done    = dayTodos.filter(t => t.completed).length;
+      const pct     = total ? Math.round((done / total) * 100) : 0;
+      const dayFill = pct < 100 ? 'partial' : '';
 
       let cardClass = '';
       if (isToday)   cardClass += ' today-card';
       if (overdue)   cardClass += ' overdue-card';
       if (isWeekend) cardClass += ' weekend';
 
-      const todayTag   = isToday  ? '<span class="day-tag today-tag">오늘</span>'        : '';
-      const overdueTag = overdue  ? '<span class="day-tag overdue-tag">기한 초과 가능</span>' : '';
+      const todayTag   = isToday  ? '<span class="day-tag today-tag">오늘</span>' : '';
+      const overdueTag = overdue  ? '<span class="day-tag overdue-tag">기한 초과</span>' : '';
 
-      const progHtml = total > 0 ? `
-        <div class="day-prog-row">
-          <div class="day-prog-track">
-            <div class="day-prog-fill ${dayFill}" style="width:${pct}%"></div>
-          </div>
-          <span class="day-prog-text">${done}/${total}</span>
-        </div>` : `<div style="font-size:11px;color:var(--text-muted)">할 일 없음</div>`;
+      const progHtml = total > 0
+        ? `<div class="day-prog-row">
+             <div class="day-prog-track">
+               <div class="day-prog-fill ${dayFill}" style="width:${pct}%"></div>
+             </div>
+             <span class="day-prog-text">${done}/${total}</span>
+           </div>`
+        : `<div style="font-size:11px;color:var(--text-muted)">할 일 없음</div>`;
 
-        const rowsHtml = dayTodos.length === 0
+      const rowsHtml = dayTodos.length === 0
         ? `<div class="day-empty">등록된 할 일이 없습니다</div>`
         : dayTodos.map(t => `
             <div class="week-todo-row" onclick="toggleTodo(${t.id})">
@@ -813,17 +969,15 @@
     }).join('');
 
     container.innerHTML = `
-      <!-- Week navigation -->
       <div class="week-nav">
         <button class="week-nav-btn" onclick="shiftWeek(-1)">← 이전 주</button>
         <span class="week-title">${weekLabel}</span>
         ${weekOffset !== 0
           ? `<button class="week-today-btn" onclick="goThisWeek()">이번 주</button>`
-          : `<span style="min-width:58px"></span>`}
+          : `<span style="min-width:72px"></span>`}
         <button class="week-nav-btn" onclick="shiftWeek(1)">다음 주 →</button>
       </div>
 
-      <!-- Weekly summary -->
       <div class="week-summary">
         <div class="week-stat">
           <div class="ws-num">${wTotal}</div>
@@ -839,16 +993,14 @@
         </div>
       </div>
 
-      <!-- Estimated time summary -->
       ${wTotalMins > 0 ? `
       <div class="week-time-wrap">
         <span class="week-time-label">⏱ 이번 주 예상 소요 시간</span>
         <span class="week-time-val">${fmtTotalDur(wTotalMins)}
-          <span style="font-size:11px;color:var(--text-muted);font-weight:400;margin-left:4px">(완료 ${fmtTotalDur(wDoneMins)})</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.5);font-weight:400;margin-left:6px">(완료 ${fmtTotalDur(wDoneMins)})</span>
         </span>
       </div>` : ''}
 
-      <!-- Overall week progress -->
       <div class="week-progress-wrap">
         <div class="week-progress-header">
           <span class="week-progress-label">주간 달성률</span>
@@ -859,19 +1011,16 @@
         </div>
       </div>
 
-      <!-- Day cards -->
       ${dayCards}
     `;
   }
 
-  /* ── Util ── */
   function escapeHtml(str) {
     return str
       .replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  /* ── Init ── */
   document.getElementById('todo-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') addTodo();
   });
