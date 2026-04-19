@@ -21,8 +21,11 @@
       --accent-hover: #c4684a;
       --border: #e5e4df;
       --border-light: #eeeee9;
-      --shadow: rgba(20, 20, 19, 0.06);
       --completed: #b0afa9;
+
+      --p-high:   #e74c3c;
+      --p-medium: #e67e22;
+      --p-low:    #27ae60;
     }
 
     body {
@@ -32,50 +35,59 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 48px 16px;
+      padding: 48px 16px 80px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 560px;
-    }
+    .container { width: 100%; max-width: 600px; }
 
-    /* Header */
-    header {
-      margin-bottom: 32px;
-    }
+    /* ── Header ── */
+    header { margin-bottom: 28px; }
 
     header h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 600;
       letter-spacing: -0.5px;
-      color: var(--text-primary);
     }
 
-    header .subtitle {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--text-muted);
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
     }
 
-    .subtitle span {
-      color: var(--accent);
+    .stat-chip {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 20px;
       font-weight: 500;
     }
 
-    /* Input */
+    .stat-chip.remaining { background: #fef3e2; color: #d68910; }
+    .stat-chip.done      { background: #e8f5e9; color: #2e7d32; }
+
+    /* ── Input card ── */
+    .input-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(20,20,19,0.04);
+    }
+
     .input-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .input-row input {
+    .input-row input[type="text"] {
       flex: 1;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: var(--bg-card);
+      background: var(--bg-primary);
       font-family: inherit;
       font-size: 14px;
       color: var(--text-primary);
@@ -83,14 +95,11 @@
       transition: border-color 0.15s;
     }
 
-    .input-row input::placeholder { color: var(--text-muted); }
-
-    .input-row input:focus {
-      border-color: var(--accent);
-    }
+    .input-row input[type="text"]:focus { border-color: var(--accent); }
+    .input-row input[type="text"]::placeholder { color: var(--text-muted); }
 
     .btn-add {
-      padding: 11px 18px;
+      padding: 10px 18px;
       background: var(--accent);
       color: #fff;
       border: none;
@@ -105,39 +114,78 @@
 
     .btn-add:hover { background: var(--accent-hover); }
 
-    /* Priority selector */
-    .priority-row {
+    /* Options row: priority + date */
+    .options-row {
       display: flex;
-      gap: 6px;
-      margin-bottom: 24px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
+    .options-row label {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .priority-group { display: flex; gap: 5px; }
+
     .priority-btn {
-      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
       border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      background: var(--bg-primary);
       font-family: inherit;
       font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .priority-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    .priority-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .priority-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
     }
 
-    /* Filter tabs */
+    .priority-btn[data-priority="high"]   .dot { background: var(--p-high); }
+    .priority-btn[data-priority="medium"] .dot { background: var(--p-medium); }
+    .priority-btn[data-priority="low"]    .dot { background: var(--p-low); }
+
+    .priority-btn[data-priority="high"].active   { border-color: var(--p-high);   color: var(--p-high);   background: #fff5f5; }
+    .priority-btn[data-priority="medium"].active { border-color: var(--p-medium); color: var(--p-medium); background: #fff8f0; }
+    .priority-btn[data-priority="low"].active    { border-color: var(--p-low);    color: var(--p-low);    background: #f0fdf4; }
+
+    .divider-v {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+
+    input[type="date"] {
+      padding: 5px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-primary);
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-secondary);
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    input[type="date"]:focus { border-color: var(--accent); }
+
+    /* ── Filter tabs ── */
     .filter-row {
       display: flex;
-      gap: 0;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .filter-btn {
@@ -161,28 +209,73 @@
       font-weight: 500;
     }
 
-    /* Todo list */
-    .todo-list {
-      list-style: none;
+    /* ── Date group ── */
+    .date-group { margin-top: 16px; }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
     }
+
+    .date-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .date-label.today   { color: var(--accent); }
+    .date-label.overdue { color: var(--p-high); }
+
+    .date-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    .date-count {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ── Todo item ── */
+    .todo-list { list-style: none; }
 
     .todo-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 4px;
+      padding: 11px 12px 11px 0;
       border-bottom: 1px solid var(--border-light);
+      border-left: 3px solid transparent;
+      padding-left: 10px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      margin-bottom: 4px;
+      transition: box-shadow 0.15s;
       animation: fadeIn 0.15s ease;
     }
 
+    .todo-item:hover {
+      box-shadow: 0 1px 6px rgba(20,20,19,0.07);
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
+      from { opacity: 0; transform: translateY(-3px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .todo-item:last-child { border-bottom: none; }
+    /* Priority border */
+    .todo-item[data-priority="high"]   { border-left-color: var(--p-high); }
+    .todo-item[data-priority="medium"] { border-left-color: var(--p-medium); }
+    .todo-item[data-priority="low"]    { border-left-color: var(--p-low); }
 
-    /* Custom checkbox */
+    /* Completed item */
+    .todo-item.completed { border-left-color: var(--border); background: var(--bg-primary); }
+
+    /* Checkbox */
     .checkbox {
       width: 18px;
       height: 18px;
@@ -196,29 +289,26 @@
       transition: all 0.15s;
     }
 
-    .checkbox:hover { border-color: var(--accent); }
+    .todo-item[data-priority="high"]:not(.completed)   .checkbox { border-color: var(--p-high); }
+    .todo-item[data-priority="medium"]:not(.completed) .checkbox { border-color: var(--p-medium); }
+    .todo-item[data-priority="low"]:not(.completed)    .checkbox { border-color: var(--p-low); }
 
     .todo-item.completed .checkbox {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--border);
+      border-color: var(--border);
     }
 
-    .checkbox-icon {
-      display: none;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
+    .checkbox-icon { display: none; color: #fff; font-size: 10px; font-weight: 700; }
     .todo-item.completed .checkbox-icon { display: block; }
 
-    /* Todo text */
+    /* Content */
+    .todo-content { flex: 1; min-width: 0; }
+
     .todo-text {
-      flex: 1;
       font-size: 14px;
       color: var(--text-primary);
       line-height: 1.5;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     .todo-item.completed .todo-text {
@@ -226,18 +316,37 @@
       color: var(--completed);
     }
 
-    /* Priority badge */
-    .priority-badge {
-      font-size: 10px;
+    /* Priority pill (inline) */
+    .priority-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
       flex-shrink: 0;
     }
 
-    .priority-badge.high   { background: #fde8e8; color: #c0392b; }
-    .priority-badge.medium { background: #fef3e2; color: #d68910; }
-    .priority-badge.low    { background: #e8f5e9; color: #2e7d32; }
+    .priority-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .priority-pill.high   { background: #fde8e8; color: var(--p-high); }
+    .priority-pill.medium { background: #fef3e2; color: var(--p-medium); }
+    .priority-pill.low    { background: #e8f5e9; color: var(--p-low); }
+
+    .priority-pill.high   .dot { background: var(--p-high); }
+    .priority-pill.medium .dot { background: var(--p-medium); }
+    .priority-pill.low    .dot { background: var(--p-low); }
+
+    .todo-item.completed .priority-pill {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+    }
+    .todo-item.completed .priority-pill .dot { background: var(--text-muted); }
 
     /* Delete button */
     .btn-delete {
@@ -245,9 +354,9 @@
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 4px;
+      padding: 4px 6px;
       border-radius: 4px;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1;
       opacity: 0;
       transition: opacity 0.15s, color 0.15s;
@@ -255,9 +364,9 @@
     }
 
     .todo-item:hover .btn-delete { opacity: 1; }
-    .btn-delete:hover { color: #c0392b; }
+    .btn-delete:hover { color: var(--p-high); }
 
-    /* Empty state */
+    /* ── Empty state ── */
     .empty {
       text-align: center;
       padding: 48px 0;
@@ -265,22 +374,19 @@
       font-size: 14px;
     }
 
-    .empty-icon { font-size: 32px; margin-bottom: 12px; }
+    .empty-icon { font-size: 32px; margin-bottom: 10px; }
 
-    /* Footer */
+    /* ── Footer ── */
     footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 16px;
+      margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
-    footer .count {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    footer .count { font-size: 12px; color: var(--text-muted); }
 
     .btn-clear {
       background: none;
@@ -289,177 +395,271 @@
       font-size: 12px;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 4px 0;
       transition: color 0.15s;
     }
 
-    .btn-clear:hover { color: #c0392b; }
+    .btn-clear:hover { color: var(--p-high); }
     .btn-clear:disabled { opacity: 0.3; cursor: default; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>TODO</h1>
-      <p class="subtitle">남은 항목 <span id="remaining-count">0</span>개</p>
-    </header>
+<div class="container">
 
+  <header>
+    <h1>TODO</h1>
+    <div class="header-meta">
+      <span class="stat-chip remaining" id="chip-remaining">진행중 0</span>
+      <span class="stat-chip done"      id="chip-done">완료 0</span>
+    </div>
+  </header>
+
+  <!-- Input card -->
+  <div class="input-card">
     <div class="input-row">
-      <input type="text" id="todo-input" placeholder="새 할 일 입력..." autocomplete="off">
+      <input type="text" id="todo-input" placeholder="새 할 일을 입력하세요..." autocomplete="off">
       <button class="btn-add" onclick="addTodo()">추가</button>
     </div>
-
-    <div class="priority-row">
-      <button class="priority-btn active" data-priority="medium" onclick="selectPriority(this)">보통</button>
-      <button class="priority-btn" data-priority="high" onclick="selectPriority(this)">높음</button>
-      <button class="priority-btn" data-priority="low" onclick="selectPriority(this)">낮음</button>
+    <div class="options-row">
+      <label>우선순위</label>
+      <div class="priority-group">
+        <button class="priority-btn" data-priority="high"   onclick="selectPriority(this)">
+          <span class="dot"></span>높음
+        </button>
+        <button class="priority-btn active" data-priority="medium" onclick="selectPriority(this)">
+          <span class="dot"></span>보통
+        </button>
+        <button class="priority-btn" data-priority="low"   onclick="selectPriority(this)">
+          <span class="dot"></span>낮음
+        </button>
+      </div>
+      <div class="divider-v"></div>
+      <label>날짜</label>
+      <input type="date" id="due-date">
     </div>
-
-    <div class="filter-row">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter(this)">전체</button>
-      <button class="filter-btn" data-filter="active" onclick="setFilter(this)">진행중</button>
-      <button class="filter-btn" data-filter="completed" onclick="setFilter(this)">완료</button>
-    </div>
-
-    <ul class="todo-list" id="todo-list"></ul>
-
-    <footer>
-      <span class="count" id="footer-count"></span>
-      <button class="btn-clear" id="btn-clear" onclick="clearCompleted()">완료 항목 삭제</button>
-    </footer>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'todos_v1';
+  <!-- Filter tabs -->
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all"       onclick="setFilter(this)">전체</button>
+    <button class="filter-btn"        data-filter="active"    onclick="setFilter(this)">진행중</button>
+    <button class="filter-btn"        data-filter="completed" onclick="setFilter(this)">완료</button>
+  </div>
 
-    let todos = [];
-    let currentFilter = 'all';
-    let currentPriority = 'medium';
+  <!-- List -->
+  <div id="todo-list"></div>
 
-    // Load from localStorage
-    function load() {
-      try {
-        todos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        todos = [];
-      }
+  <footer>
+    <span class="count" id="footer-count"></span>
+    <button class="btn-clear" id="btn-clear" onclick="clearCompleted()">완료 항목 삭제</button>
+  </footer>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'todos_v2';
+
+  let todos = [];
+  let currentFilter = 'all';
+  let currentPriority = 'medium';
+
+  const PRIORITY_LABEL = { high: '높음', medium: '보통', low: '낮음' };
+
+  /* ── LocalStorage ── */
+  function load() {
+    try { todos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { todos = []; }
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  }
+
+  /* ── Date helpers ── */
+  function todayStr() {
+    return new Date().toLocaleDateString('sv'); // YYYY-MM-DD
+  }
+
+  function formatDateLabel(dateStr) {
+    if (!dateStr) return '날짜 없음';
+    const today = todayStr();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowStr = tomorrow.toLocaleDateString('sv');
+
+    if (dateStr === today) return '오늘';
+    if (dateStr === tomorrowStr) return '내일';
+
+    const d = new Date(dateStr + 'T00:00:00');
+    const days = ['일', '월', '화', '수', '목', '금', '토'];
+    const mm = d.getMonth() + 1;
+    const dd = d.getDate();
+    const dow = days[d.getDay()];
+    return `${mm}월 ${dd}일 (${dow})`;
+  }
+
+  function isOverdue(dateStr) {
+    return dateStr && dateStr < todayStr();
+  }
+
+  /* ── Actions ── */
+  function addTodo() {
+    const input = document.getElementById('todo-input');
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+
+    const dueDateInput = document.getElementById('due-date');
+
+    todos.unshift({
+      id: Date.now(),
+      text,
+      completed: false,
+      priority: currentPriority,
+      dueDate: dueDateInput.value || todayStr(),
+      createdAt: new Date().toISOString()
+    });
+
+    input.value = '';
+    input.focus();
+    save();
+    render();
+  }
+
+  function toggleTodo(id) {
+    const todo = todos.find(t => t.id === id);
+    if (todo) { todo.completed = !todo.completed; save(); render(); }
+  }
+
+  function deleteTodo(id) {
+    todos = todos.filter(t => t.id !== id);
+    save();
+    render();
+  }
+
+  function clearCompleted() {
+    todos = todos.filter(t => !t.completed);
+    save();
+    render();
+  }
+
+  function setFilter(btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  }
+
+  function selectPriority(btn) {
+    document.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPriority = btn.dataset.priority;
+  }
+
+  /* ── Render ── */
+  function render() {
+    const container = document.getElementById('todo-list');
+    const activeCount    = todos.filter(t => !t.completed).length;
+    const completedCount = todos.filter(t =>  t.completed).length;
+
+    document.getElementById('chip-remaining').textContent = `진행중 ${activeCount}`;
+    document.getElementById('chip-done').textContent      = `완료 ${completedCount}`;
+    document.getElementById('footer-count').textContent   =
+      `전체 ${todos.length}개 · 완료 ${completedCount}개`;
+    document.getElementById('btn-clear').disabled = completedCount === 0;
+
+    // Filter
+    const filtered = todos.filter(t => {
+      if (currentFilter === 'active')    return !t.completed;
+      if (currentFilter === 'completed') return  t.completed;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">✓</div>
+          ${currentFilter === 'completed' ? '완료된 항목이 없습니다.' :
+            currentFilter === 'active'    ? '모든 할 일을 완료했습니다!' :
+                                           '할 일을 추가해 보세요.'}
+        </div>`;
+      return;
     }
 
-    // Save to localStorage
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-    }
+    // Group by dueDate, sorted: no-date last, overdue first, then asc
+    const groups = {};
+    filtered.forEach(t => {
+      const key = t.dueDate || '';
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(t);
+    });
 
-    // Add todo
-    function addTodo() {
-      const input = document.getElementById('todo-input');
-      const text = input.value.trim();
-      if (!text) { input.focus(); return; }
+    const sortedKeys = Object.keys(groups).sort((a, b) => {
+      if (!a) return 1;
+      if (!b) return -1;
+      return a.localeCompare(b);
+    });
 
-      todos.unshift({
-        id: Date.now(),
-        text,
-        completed: false,
-        priority: currentPriority,
-        createdAt: new Date().toISOString()
+    // Priority sort within each group: high → medium → low
+    const P_ORDER = { high: 0, medium: 1, low: 2 };
+    sortedKeys.forEach(key => {
+      groups[key].sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        return P_ORDER[a.priority] - P_ORDER[b.priority];
       });
+    });
 
-      input.value = '';
-      input.focus();
-      save();
-      render();
-    }
+    container.innerHTML = sortedKeys.map(dateKey => {
+      const items = groups[dateKey];
+      const label = formatDateLabel(dateKey);
+      const isToday   = dateKey === todayStr();
+      const overdue   = isOverdue(dateKey);
+      const labelClass = isToday ? 'today' : overdue ? 'overdue' : '';
+      const overdueTag = overdue ? ' · 기한 초과' : '';
 
-    // Toggle complete
-    function toggleTodo(id) {
-      const todo = todos.find(t => t.id === id);
-      if (todo) { todo.completed = !todo.completed; save(); render(); }
-    }
-
-    // Delete todo
-    function deleteTodo(id) {
-      todos = todos.filter(t => t.id !== id);
-      save();
-      render();
-    }
-
-    // Clear completed
-    function clearCompleted() {
-      todos = todos.filter(t => !t.completed);
-      save();
-      render();
-    }
-
-    // Set filter
-    function setFilter(btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      render();
-    }
-
-    // Select priority
-    function selectPriority(btn) {
-      document.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentPriority = btn.dataset.priority;
-    }
-
-    // Priority label
-    const PRIORITY_LABEL = { high: '높음', medium: '보통', low: '낮음' };
-
-    // Render
-    function render() {
-      const list = document.getElementById('todo-list');
-      const activeCount = todos.filter(t => !t.completed).length;
-      const completedCount = todos.filter(t => t.completed).length;
-
-      document.getElementById('remaining-count').textContent = activeCount;
-      document.getElementById('footer-count').textContent =
-        `전체 ${todos.length}개 · 완료 ${completedCount}개`;
-      document.getElementById('btn-clear').disabled = completedCount === 0;
-
-      const filtered = todos.filter(t => {
-        if (currentFilter === 'active')    return !t.completed;
-        if (currentFilter === 'completed') return t.completed;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="empty">
-            <div class="empty-icon">✓</div>
-            ${currentFilter === 'completed' ? '완료된 항목이 없습니다.' :
-              currentFilter === 'active'    ? '모든 할 일을 완료했습니다!' :
-                                             '할 일을 추가해 보세요.'}
-          </div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(todo => `
-        <li class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
+      const itemsHtml = items.map(todo => `
+        <li class="todo-item ${todo.completed ? 'completed' : ''}" data-priority="${todo.priority}">
           <div class="checkbox" onclick="toggleTodo(${todo.id})">
             <span class="checkbox-icon">✓</span>
           </div>
-          <span class="todo-text">${escapeHtml(todo.text)}</span>
-          <span class="priority-badge ${todo.priority}">${PRIORITY_LABEL[todo.priority]}</span>
+          <div class="todo-content">
+            <span class="todo-text">${escapeHtml(todo.text)}</span>
+          </div>
+          <span class="priority-pill ${todo.priority}">
+            <span class="dot"></span>${PRIORITY_LABEL[todo.priority]}
+          </span>
           <button class="btn-delete" onclick="deleteTodo(${todo.id})" title="삭제">×</button>
         </li>
       `).join('');
-    }
 
-    function escapeHtml(str) {
-      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
+      return `
+        <div class="date-group">
+          <div class="date-header">
+            <span class="date-label ${labelClass}">${label}${overdueTag}</span>
+            <div class="date-line"></div>
+            <span class="date-count">${items.length}개</span>
+          </div>
+          <ul class="todo-list">${itemsHtml}</ul>
+        </div>
+      `;
+    }).join('');
+  }
 
-    // Enter key
-    document.getElementById('todo-input').addEventListener('keydown', e => {
-      if (e.key === 'Enter') addTodo();
-    });
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-    // Init
-    load();
-    render();
-  </script>
+  /* ── Init ── */
+  document.getElementById('todo-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTodo();
+  });
+
+  document.getElementById('due-date').value = todayStr();
+
+  load();
+  render();
+</script>
 </body>
 </html>
